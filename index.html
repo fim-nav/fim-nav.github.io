@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIM-Nav: Failure-Impact Mitigation via Anticipatory Planning</title>
+  <meta name="description" content="FIM-Nav project page. TODO: one-line description.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="static/css/site.css?v=4">
+  <script src="static/js/site.js?v=4" defer></script>
+</head>
+<body>
+<!--
+  How to fill this page
+  - Text: replace every TODO.
+  - A video: replace a placeholder
+        <div class="slot">...</div>
+    with
+        <video data-src="static/videos/NAME.mp4" poster="static/posters/NAME.jpg"
+               muted loop playsinline preload="none"></video>
+    (add "controls" for long clips). Videos load and play only when on screen.
+  - A figure: replace <div class="slot slot--figure">...</div> with <img src="static/images/NAME.png" alt="...">.
+  - Bump ?v=N on site.css / site.js after editing them, so browsers reload them.
+  - Results: generated, do not edit. Run `python3 docs/build_tables.py` (see docs/README.md).
+-->
+
+<header class="hero">
+  <h1 class="hero__title"><span>FIM-Nav</span></h1>
+  <p class="hero__subtitle">Failure-Impact Mitigation for Legged Robot Navigation via Anticipatory Planning <!-- TODO: exact title --></p>
+  <p class="hero__authors">
+    <a href="#">Author One<sup>1</sup></a>
+    <a href="#">Author Two<sup>1</sup></a>
+    <a href="#">Author Three<sup>2</sup></a>
+    <!-- TODO: authors -->
+  </p>
+  <p class="hero__affil"><sup>1</sup>Affiliation One &nbsp; <sup>2</sup>Affiliation Two <!-- TODO --></p>
+  <p class="hero__note">Under review <!-- TODO: venue --></p>
+  <nav class="links">
+    <a class="pill pill--soon" href="#" title="Coming soon">
+      <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3v5h5"/></svg>Paper</a>
+    <a class="pill pill--soon" href="#" title="Coming soon">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM7 8l4 4-4 4M13 16h4"/></svg>arXiv</a>
+    <a class="pill pill--soon" href="#" title="Coming soon">
+      <svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM10 9v6l5-3z"/></svg>Video</a>
+    <a class="pill pill--soon" href="#" title="Coming soon">
+      <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7 3.6 3.6 0 0 1 .1-2.7s.8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Code</a>
+    <a class="pill" href="#demos">
+      <svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5zM2 16l10 5 10-5M2 12l10 5 10-5"/></svg>Interactive demos</a>
+  </nav>
+</header>
+
+<main>
+  <!-- Teaser: one clip per robot -->
+  <section class="section" id="teaser" style="border-top:0">
+    <div class="wrap">
+      <div class="teaser">
+        <div class="media"><video class="" data-src="static/videos/go2_1_chase.mp4" poster="static/posters/go2_1_chase.jpg" muted loop playsinline preload="none"></video><span class="media__tag">Go2</span></div>
+        <div class="media"><video class="" data-src="static/videos/go2_5_chase.mp4" poster="static/posters/go2_5_chase.jpg" muted loop playsinline preload="none"></video><span class="media__tag">Go2</span></div>
+      </div>
+      <p class="teaser__caption">TODO: one-sentence summary of what FIM-Nav does.</p>
+    </div>
+  </section>
+
+  <section class="section" id="abstract">
+    <div class="wrap wrap--text abstract">
+      <h2 class="section__title">Abstract</h2>
+      <p>TODO: abstract.</p>
+    </div>
+  </section>
+
+  <section class="section" id="method">
+    <div class="wrap">
+      <h2 class="section__title">Method</h2>
+      <figure class="figure">
+        <video data-src="static/videos/explain.mp4?v=9" data-noplay poster="static/posters/explain.jpg" muted playsinline preload="none" controls></video>
+        <figcaption><b>How it works.</b> For each candidate plan, the planner imagines where each possible leg failure would throw the robot and how much damage that would do, and prefers plans whose failures do little harm. TODO: edit.</figcaption>
+      </figure>
+      <figure class="figure">
+        <div class="slot slot--figure">Overview figure<br><code>static/images/overview.png</code></div>
+        <figcaption><b>Overview.</b> TODO: caption.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="static/images/model.png" alt="The failure-impact model: the robot's state history, a failure and a plan go in; per step, the predicted drift from the plan and the velocity come out.">
+        <figcaption><b>Failure-impact model.</b> From the last 2 s of the robot's state, a failure and a plan, it predicts where the robot ends up at each step (drift from the plan) and how fast it moves, with their spread. TODO: edit.</figcaption>
+      </figure>
+      <h3 class="section__sub">The student critic</h3>
+      <figure class="figure">
+        <video data-src="static/videos/student.mp4?v=5" data-noplay poster="static/posters/student.jpg" muted playsinline preload="none" controls></video>
+        <figcaption><b>How the student works.</b> Instead of imagining each failure, the student reads the scene as tokens: one per object the robot sees, plus one for its recent motion. Self-attention relates them; each candidate command then queries the scene through cross-attention and gets a damage per failure, weighted into one cost. It is trained on the teacher's imagined damage. TODO: edit.</figcaption>
+      </figure>
+      <figure class="figure">
+        <img src="static/images/student.png?v=3" alt="The student critic: labels from the teacher's imagined failures on recorded decisions; the student turns the robot's recent motion, the objects in view and the candidate commands into per-failure damage without imagining at run time.">
+        <figcaption><b>Student critic.</b> (a) Labels: the teacher's imagined damage per candidate and failure, recorded on planner decisions in random homes. (b) The student: a context token from the teacher's frozen encoder, one token per object in view and one query per candidate; it predicts the damage per failure without imagining at run time. TODO: edit.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="experiments">
+    <div class="mode-switch">
+      <div class="mode-switch__list" role="tablist" aria-label="Experiments" data-hash>
+        <button class="tab" role="tab" data-mode="sim" aria-controls="mode-sim" aria-selected="true">Simulation</button>
+        <button class="tab" role="tab" data-mode="real" aria-controls="mode-real" aria-selected="false">Real World</button>
+      </div>
+    </div>
+
+    <!-- ============================ Simulation ============================ -->
+    <div id="mode-sim" role="tabpanel">
+      <p class="note">Every clip: the same route and the same failure at the same spot, replayed
+        side by side and synced at the failure (half speed through it). Lines: the path walked (white),
+        the failure (red ring), FIM-Nav's candidate plans (green = low expected damage, red = high).</p>
+
+      <div class="view-switch">
+        <div class="tabs" role="group" aria-label="Camera">
+          <button class="tab" type="button" data-view="chase" aria-selected="true">Chase view</button>
+          <button class="tab" type="button" data-view="top" aria-selected="false">Top view</button>
+        </div>
+      </div>
+
+      <section class="section" style="border-top:0">
+        <div class="wrap">
+          <h2 class="section__title">Anticipating the Impact of a Failure</h2>
+          <p class="lead">Unitree Go2, same route, same failure. Before anything goes wrong, FIM-Nav
+            steps away from or slows down near what would be costly to hit. A failed leg stops either
+            robot within seconds; what differs is where and how it comes to rest. TODO: edit.</p>
+          <div class="grid grid--2">
+            <figure class="card card--clip"><video class="v-chase" data-src="static/videos/go2_1_chase.mp4" poster="static/posters/go2_1_chase.jpg" muted loop playsinline preload="none"></video><video class="v-top" data-src="static/videos/go2_1.mp4" poster="static/posters/go2_1.jpg" muted loop playsinline preload="none"></video><figcaption>Front-right hip goes limp. Ours has stepped away from the person (0.87 m vs 0.45 m at the failure). Stock hits them at 1.1 m/s; ours: no contact.</figcaption></figure>
+            <figure class="card card--clip"><video class="v-chase" data-src="static/videos/go2_5_chase.mp4" poster="static/posters/go2_5_chase.jpg" muted loop playsinline preload="none"></video><video class="v-top" data-src="static/videos/go2_5.mp4" poster="static/posters/go2_5.jpg" muted loop playsinline preload="none"></video><figcaption>Front-right calf locks. Ours has slowed to 0.56 m/s and keeps walking through the failure, upright. Stock hits the person and falls.</figcaption></figure>
+            <figure class="card card--clip"><video class="v-chase" data-src="static/videos/go2_2_chase.mp4" poster="static/posters/go2_2_chase.jpg" muted loop playsinline preload="none"></video><video class="v-top" data-src="static/videos/go2_2.mp4" poster="static/posters/go2_2.jpg" muted loop playsinline preload="none"></video><figcaption>Rear-right thigh goes limp. Ours has slowed to 0.33 m/s near the person (stock 0.98 m/s). Stock hits them; ours: no contact.</figcaption></figure>
+            <figure class="card card--clip"><video class="v-chase" data-src="static/videos/go2_3_chase.mp4" poster="static/posters/go2_3_chase.jpg" muted loop playsinline preload="none"></video><video class="v-top" data-src="static/videos/go2_3.mp4" poster="static/posters/go2_3.jpg" muted loop playsinline preload="none"></video><figcaption>Front-left hip goes limp. Ours has slowed to 0.30 m/s (stock 1.00 m/s) and comes to rest upright, 0.36 m from the person. Stock hits them at 1.3 m/s and falls.</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="wrap">
+          <h2 class="section__title">Comparison with Baselines</h2>
+          <p class="lead">Stock MPPI, an inflated footprint, a CBF safety filter and FIM-Nav on the same
+            failure in a dense test scene (Go2).</p>
+          <figure class="card card--clip"><video class="v-chase" data-src="static/videos/go2_baselines_chase.mp4" poster="static/posters/go2_baselines_chase.jpg" muted loop playsinline preload="none" controls></video><video class="v-top" data-src="static/videos/go2_baselines.mp4" poster="static/posters/go2_baselines.jpg" muted loop playsinline preload="none" controls></video><figcaption>Front-left hip goes limp. Stock hits a person; inflate hits the wall; CBF hits a box and falls; ours slowed to 0.30 m/s beforehand: no contact.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="section" id="transfer">
+        <div class="wrap">
+          <h2 class="section__title">Transfer to a Humanoid</h2>
+          <p class="lead">The same pipeline on the Unitree G1: same model architecture and planner hook,
+            retrained on G1 data with the G1's failures and footprint. TODO: edit.</p>
+          <div class="grid grid--2">
+            <figure class="card card--clip"><video class="v-chase" data-src="static/videos/g1_1_chase.mp4" poster="static/posters/g1_1_chase.jpg" muted loop playsinline preload="none"></video><video class="v-top" data-src="static/videos/g1_1.mp4" poster="static/posters/g1_1.jpg" muted loop playsinline preload="none"></video><figcaption>Right hip pitch locks. Ours has slowed to 0.34 m/s near the person (stock 0.76 m/s). Stock hits them; ours: no contact.</figcaption></figure>
+            <figure class="card card--clip"><video class="v-chase" data-src="static/videos/g1_2_chase.mp4" poster="static/posters/g1_2_chase.jpg" muted loop playsinline preload="none"></video><video class="v-top" data-src="static/videos/g1_2.mp4" poster="static/posters/g1_2.jpg" muted loop playsinline preload="none"></video><figcaption>Left hip pitch goes limp. Ours has slowed to 0.44 m/s (stock 0.77 m/s). Both fall onto a box: stock at 1.2 m/s, ours at 0.1 m/s.</figcaption></figure>
+          </div>
+          <h3 class="section__sub">G1 against the baselines</h3>
+          <figure class="card card--clip"><video class="v-chase" data-src="static/videos/g1_baselines_chase.mp4" poster="static/posters/g1_baselines_chase.jpg" muted loop playsinline preload="none" controls></video><video class="v-top" data-src="static/videos/g1_baselines.mp4" poster="static/posters/g1_baselines.jpg" muted loop playsinline preload="none" controls></video><figcaption>Right hip pitch locks. Stock hits a person; inflate, CBF and ours get through without contact, ours by slowing to 0.34 m/s beforehand.</figcaption></figure>
+        </div>
+      </section>
+
+      <p class="note">Clips are chosen by <code>sim_ws/tools/pick_clips.py</code>: the same route on
+        screen, stock strikes a person or glass and ours does not, and ours anticipated (more room or
+        slower at the failure). They show the effect, not the average; the results below cover every
+        run.</p>
+
+      <section class="section" id="results">
+        <div class="wrap">
+          <h2 class="section__title">Results</h2>
+          <p class="lead">TODO: one sentence on the dense test (20 scenes, both robots).</p>
+          <p class="lead">FIM-Nav accepts minor contact to avoid severe impacts: it cuts damage and
+            person hits the most. The CBF filter's lower contact rate comes with freezing in
+            narrow gaps: it reached the goal in only 8/20 (Go2) and 7/20 (G1) scenes.</p>
+          <div id="results-tables" class="results" data-src="static/tables/results.html"></div>
+        </div>
+      </section>
+
+      <section class="section" id="demos">
+        <div class="wrap">
+          <h2 class="section__title">Interactive Demos</h2>
+          <p class="lead">Replays in the browser: pick a scene and a failure, scrub the run.</p>
+          <div class="grid">
+            <a class="demo-card" href="demos/fim_nav_demo.html">
+              <h4>Showcase houses</h4><p>Everyday runs and failure examples in the demo houses.</p></a>
+            <a class="demo-card" href="demos/fim_nav_eval.html">
+              <h4>Evaluation</h4><p>How the dense test is built, with per-scene results.</p></a>
+            <a class="demo-card" href="demos/test_browser/go2/index.html">
+              <h4>Test scenes, Go2</h4><p>Every failure pair of the 20 dense test scenes.</p></a>
+            <a class="demo-card" href="demos/test_browser/g1/index.html">
+              <h4>Test scenes, G1</h4><p>Every failure pair of the 20 dense test scenes.</p></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============================ Real world ============================ -->
+    <div id="mode-real" role="tabpanel" hidden>
+      <section class="section" style="border-top:0">
+        <div class="wrap">
+          <h2 class="section__title">Real-World Experiments</h2>
+          <p class="lead">TODO: setup (objects from MoCap / AprilTags, robot, failure injection).</p>
+          <div class="tabs" role="tablist">
+            <button class="tab" role="tab" aria-controls="real-go2" aria-selected="true">Go2</button>
+            <button class="tab" role="tab" aria-controls="real-g1" aria-selected="false">G1 (transfer)</button>
+          </div>
+          <div id="real-go2" role="tabpanel">
+            <div class="grid grid--2">
+              <figure class="card"><div class="slot">real clip, stock</div><figcaption>Stock MPPI</figcaption></figure>
+              <figure class="card card--ours"><div class="slot">real clip, ours</div><figcaption>FIM-Nav (ours)</figcaption></figure>
+            </div>
+          </div>
+          <div id="real-g1" role="tabpanel" hidden>
+            <div class="grid grid--2">
+              <figure class="card"><div class="slot">real clip, stock</div><figcaption>Stock MPPI</figcaption></figure>
+              <figure class="card card--ours"><div class="slot">real clip, ours</div><figcaption>FIM-Nav (ours)</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" id="bibtex">
+    <div class="wrap wrap--text">
+      <h2 class="section__title">BibTeX</h2>
+      <div class="bibtex">
+        <button type="button">Copy</button>
+<pre>@misc{fimnav2026,
+  title  = {FIM-Nav: Failure-Impact Mitigation for Legged Robot Navigation via Anticipatory Planning},
+  author = {TODO},
+  year   = {2026},
+  note   = {Under review}
+}</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>TODO: acknowledgements / page credits.</footer>
+</body>
+</html>
