@@ -167,3 +167,27 @@ footer { padding: 2rem 1.5rem; color: var(--muted); text-align: center; font-siz
 .view-switch { display: flex; justify-content: center; margin-top: 1rem; }
 .view-switch .tabs { margin: 0; }
 #mode-sim[data-view="chase"] .v-top, #mode-sim[data-view="top"] .v-chase { display: none; }
+
+/* Method: stage badges match the pipeline figure (1 data, 2 model, 3 critic, 4 MPPI) */
+.stage-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.35em; height: 1.35em; margin: 0 0.3em 0 0.1em; border-radius: 50%;
+  color: #fff; font-size: 0.78em; font-weight: 700; line-height: 1; vertical-align: 0.08em;
+}
+.stage-badge.s1 { background: #d9772b; }
+.stage-badge.s2 { background: #3f74c4; }
+.stage-badge.s3 { background: #7d6bb8; }
+.stage-badge.s4 { background: #3e9c63; }
+.stage { max-width: var(--wide); margin: 3rem auto 0; }
+.stage__title { margin: 0 0 0.6rem; text-align: center; font-size: 1.25rem; font-weight: 600; }
+.stage__title .stage-badge { font-size: 0.85em; }
+.stage__text { max-width: var(--text); margin: 0 auto; text-align: center; color: var(--ink-soft); }
+.stage .figure { margin-top: 1.25rem; }
+.chapters { display: flex; justify-content: center; gap: 0.5rem; margin-top: 0.7rem; flex-wrap: wrap; }
+.chapters button {
+  display: inline-flex; align-items: center; gap: 0.1rem; padding: 0.3rem 0.85rem 0.3rem 0.45rem;
+  border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink);
+  font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+}
+.chapters button:hover { background: var(--panel); }
+.chapters button[aria-current="true"] { border-color: var(--ink); background: var(--panel); }

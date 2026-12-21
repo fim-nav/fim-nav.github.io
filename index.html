@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="static/css/site.css?v=4">
-  <script src="static/js/site.js?v=4" defer></script>
+  <link rel="stylesheet" href="static/css/site.css?v=5">
+  <script src="static/js/site.js?v=6" defer></script>
 </head>
 <body>
 <!--
@@ -73,27 +73,45 @@
   <section class="section" id="method">
     <div class="wrap">
       <h2 class="section__title">Method</h2>
+      <p class="lead">FIM-Nav learns what a leg failure would do to the robot, imagines that failure for every command the planner considers, and steers toward commands whose failures would do little harm. A distilled critic makes this fast enough to run on the robot. TODO: edit.</p>
+
       <figure class="figure">
-        <video data-src="static/videos/explain.mp4?v=9" data-noplay poster="static/posters/explain.jpg" muted playsinline preload="none" controls></video>
-        <figcaption><b>How it works.</b> For each candidate plan, the planner imagines where each possible leg failure would throw the robot and how much damage that would do, and prefers plans whose failures do little harm. TODO: edit.</figcaption>
+        <img src="static/images/overview.png?v=4" alt="Pipeline: failure data generation, the failure-conditioned kinodynamic model, the teacher distilled into the student critic, and FIM-MPPI, which adds the student's damage cost to MPPI.">
+        <figcaption><b>Overview.</b> <span class="stage-badge s1">1</span> Simulated failure rollouts train <span class="stage-badge s2">2</span> a kinodynamic model of how a failure throws the robot. <span class="stage-badge s3">3</span> As a teacher, it imagines every failure for every candidate; a student learns that damage. <span class="stage-badge s4">4</span> MPPI adds the student's damage cost to its own critics. TODO: edit.</figcaption>
       </figure>
+
       <figure class="figure">
-        <div class="slot slot--figure">Overview figure<br><code>static/images/overview.png</code></div>
-        <figcaption><b>Overview.</b> TODO: caption.</figcaption>
+        <video id="method-video" data-src="static/videos/method.mp4?v=1" data-noplay poster="static/posters/method.jpg" muted playsinline preload="none" controls></video>
+        <div class="chapters" data-video="method-video" role="group" aria-label="Video chapters">
+          <button type="button" data-t="0"><span class="stage-badge s2">2</span>Imagine</button>
+          <button type="button" data-t="47.1"><span class="stage-badge s3">3</span>Distill</button>
+          <button type="button" data-t="85.6"><span class="stage-badge s4">4</span>Deploy</button>
+        </div>
+        <figcaption><b>FIM-Nav in motion.</b> The robot pauses at a replan and imagines each failure for two candidate commands; a student learns that imagined damage; deployed, the planner uses the student's cost in real time. TODO: edit.</figcaption>
       </figure>
-      <figure class="figure">
-        <img src="static/images/model.png" alt="The failure-impact model: the robot's state history, a failure and a plan go in; per step, the predicted drift from the plan and the velocity come out.">
-        <figcaption><b>Failure-impact model.</b> From the last 2 s of the robot's state, a failure and a plan, it predicts where the robot ends up at each step (drift from the plan) and how fast it moves, with their spread. TODO: edit.</figcaption>
-      </figure>
-      <h3 class="section__sub">The student critic</h3>
-      <figure class="figure">
-        <video data-src="static/videos/student.mp4?v=5" data-noplay poster="static/posters/student.jpg" muted playsinline preload="none" controls></video>
-        <figcaption><b>How the student works.</b> Instead of imagining each failure, the student reads the scene as tokens: one per object the robot sees, plus one for its recent motion. Self-attention relates them; each candidate command then queries the scene through cross-attention and gets a damage per failure, weighted into one cost. It is trained on the teacher's imagined damage. TODO: edit.</figcaption>
-      </figure>
-      <figure class="figure">
-        <img src="static/images/student.png?v=3" alt="The student critic: labels from the teacher's imagined failures on recorded decisions; the student turns the robot's recent motion, the objects in view and the candidate commands into per-failure damage without imagining at run time.">
-        <figcaption><b>Student critic.</b> (a) Labels: the teacher's imagined damage per candidate and failure, recorded on planner decisions in random homes. (b) The student: a context token from the teacher's frozen encoder, one token per object in view and one query per candidate; it predicts the damage per failure without imagining at run time. TODO: edit.</figcaption>
-      </figure>
+
+      <div class="stage">
+        <h3 class="stage__title"><span class="stage-badge s1">1</span><span class="stage-badge s2">2</span>Learning failure dynamics</h3>
+        <p class="stage__text">We inject joint failures into the walking robot in simulation and record how it moves afterwards. From the robot's recent state, a failure and a planned command sequence, a transformer predicts the drift from the plan and the velocity at every future step, with their spread. TODO: edit.</p>
+        <figure class="figure">
+          <img src="static/images/model.png?v=2" alt="The failure-conditioned kinodynamic model: the robot's state history, a failure and a plan go in; per step, the predicted drift from the plan and the velocity come out.">
+          <figcaption><b>Failure-conditioned kinodynamic model.</b> The encoded state history is the decoder's memory; each planned step queries it, conditioned on the failure. TODO: edit.</figcaption>
+        </figure>
+      </div>
+
+      <div class="stage">
+        <h3 class="stage__title"><span class="stage-badge s3">3</span>Distilling the critic</h3>
+        <p class="stage__text">Imagining every failure for every candidate is too slow for the robot. The teacher's imagined damage, recorded on planner decisions, trains a student that reads the scene as tokens and scores every candidate in one pass, reusing the model's frozen context encoder. TODO: edit.</p>
+        <figure class="figure">
+          <img src="static/images/student.png?v=4" alt="The student critic: labels from the teacher's imagined failures on recorded decisions; the student turns the robot's recent motion, the objects in view and the candidate commands into per-failure damage without imagining at run time.">
+          <figcaption><b>Student critic.</b> (a) The teacher's imagined damage per candidate and failure becomes the labels. (b) The student: a context token from the frozen encoder, one token per object in view and one query per candidate. TODO: edit.</figcaption>
+        </figure>
+      </div>
+
+      <div class="stage">
+        <h3 class="stage__title"><span class="stage-badge s4">4</span>Planning with the critic</h3>
+        <p class="stage__text">On the robot, the student's damage cost is the only critic added to stock MPPI: candidates whose failures would hurt score worse, so the planner leans toward safer commands without knowing when, or which, leg will fail. See it against stock MPPI in the <a href="#experiments">experiments</a>. TODO: edit.</p>
+      </div>
     </div>
   </section>
 

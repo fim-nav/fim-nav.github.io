@@ -76,7 +76,32 @@ function initViewSwitch() {
   set("chase");
 }
 
+// Chapter chips under a video: jump to data-t (s); the current chapter is marked.
+function initChapters() {
+  document.querySelectorAll(".chapters[data-video]").forEach((bar) => {
+    const v = document.getElementById(bar.dataset.video);
+    if (!v) return;
+    const btns = [...bar.querySelectorAll("button[data-t]")];
+    const ts = btns.map((b) => parseFloat(b.dataset.t));
+    // Seeking only works once the metadata is in (the video loads lazily).
+    const seek = (t) => {
+      const go = () => { v.currentTime = t; v.play().catch(() => {}); };
+      if (v.readyState >= 1) return go();
+      v.addEventListener("loadedmetadata", go, { once: true });
+      v.preload = "auto"; // preload="none" would never fetch the metadata
+      if (!v.src && v.dataset.src) v.src = v.dataset.src; else v.load();
+    };
+    btns.forEach((b, i) => b.addEventListener("click", () => seek(ts[i])));
+    v.addEventListener("timeupdate", () => {
+      let k = 0;
+      ts.forEach((t, i) => { if (v.currentTime >= t - 0.05) k = i; });
+      btns.forEach((b, i) => b.setAttribute("aria-current", i === k));
+    });
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initChapters();
   initViewSwitch();
   initTabs(document);
   watchVideos(document);
