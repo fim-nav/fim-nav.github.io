@@ -76,7 +76,7 @@
       <p class="lead">FIM-Nav learns what a leg failure would do to the robot, imagines that failure for every command the planner considers, and steers toward commands whose failures would do little harm. A distilled critic makes this fast enough to run on the robot. TODO: edit.</p>
 
       <figure class="figure">
-        <img src="static/images/overview.png?v=4" alt="Pipeline: failure data generation, the failure-conditioned kinodynamic model, the teacher distilled into the student critic, and FIM-MPPI, which adds the student's damage cost to MPPI.">
+        <img src="static/images/overview.png?v=5" alt="Pipeline: failure data generation, the failure-conditioned kinodynamic model, the teacher distilled into the student critic, and FIM-MPPI, which adds the student's damage cost to MPPI.">
         <figcaption><b>Overview.</b> <span class="stage-badge s1">1</span> Simulated failure rollouts train <span class="stage-badge s2">2</span> a kinodynamic model of how a failure throws the robot. <span class="stage-badge s3">3</span> As a teacher, it imagines every failure for every candidate; a student learns that damage. <span class="stage-badge s4">4</span> MPPI adds the student's damage cost to its own critics. TODO: edit.</figcaption>
       </figure>
 
